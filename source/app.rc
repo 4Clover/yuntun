@@ -1,0 +1,70 @@
+﻿#pragma code_page(65001)
+#include <windows.h>
+#include "AppInfo.h"
+
+101 ICON "yuntun.ico"
+
+201 DIALOGEX 0, 0, 224, 143
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CLIPCHILDREN
+CAPTION "云吞 · 透明度"
+FONT 10, "Microsoft YaHei"
+BEGIN
+ LTEXT "封面透明度", 203, 16, 13, 190, 20
+ LTEXT "输入 1–100，100 为完全不透明", 204, 16, 39, 194, 13
+ EDITTEXT 202, 23, 67, 168, 17, ES_AUTOHSCROLL | ES_NUMBER | WS_TABSTOP | NOT WS_BORDER
+ LTEXT "%", 205, 192, 67, 15, 17
+ PUSHBUTTON "取消", IDCANCEL, 16, 108, 91, 23, BS_OWNERDRAW
+ PUSHBUTTON "应用", IDOK, 116, 108, 92, 23, BS_OWNERDRAW
+END
+
+221 DIALOGEX 0, 0, 224, 143
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CLIPCHILDREN
+CAPTION "云吞 · 悬停倾角"
+FONT 10, "Microsoft YaHei"
+BEGIN
+ LTEXT "悬停倾角", 203, 16, 13, 190, 20
+ LTEXT "0–45°，可输入一位小数", 204, 16, 39, 194, 13
+ EDITTEXT 202, 23, 67, 168, 17, ES_AUTOHSCROLL | WS_TABSTOP | NOT WS_BORDER
+ LTEXT "°", 205, 192, 67, 15, 17
+ PUSHBUTTON "取消", IDCANCEL, 16, 108, 91, 23, BS_OWNERDRAW
+ PUSHBUTTON "应用", IDOK, 116, 108, 92, 23, BS_OWNERDRAW
+END
+
+211 DIALOGEX 0, 0, 270, 206
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CLIPCHILDREN
+CAPTION "云吞 · 使用帮助"
+FONT 10, "Microsoft YaHei"
+BEGIN
+ LTEXT "云吞", 203, 17, 14, 232, 20
+ LTEXT "Windows 桌面专辑封面工具", 204, 17, 39, 236, 13
+ LTEXT "", 207, 17, 56, 236, 14
+ LTEXT "先在播放器设置中开启 SMTC，再播放歌曲。\n\n单击封面查看黑胶唱片，再次单击翻回封面。\n拖动封面中间可移动，拖动四角可缩放。\n鼠标移到下边缘可切歌、暂停或继续播放。\n\n右键封面可调整外观、锁定位置或设置开机启动。\n锁定后仍可翻面，点击也会传到下方窗口。\n要解锁，请右键单击任务栏右下角的云吞图标。", 206, 17, 79, 236, 105
+ LTEXT "", 208, 17, 181, 236, 13
+ PUSHBUTTON "知道了", IDOK, 17, 174, 236, 22, BS_OWNERDRAW
+END
+
+1 VERSIONINFO
+ FILEVERSION YUNTUN_VERSION_PARTS
+ PRODUCTVERSION YUNTUN_VERSION_PARTS
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "080404b0"
+  BEGIN
+   VALUE "FileDescription", "云吞 · 桌面专辑封面\0"
+   VALUE "FileVersion", YUNTUN_VERSION_TEXT "\0"
+   VALUE "CompanyName", YUNTUN_AUTHOR "\0"
+   VALUE "LegalCopyright", YUNTUN_COPYRIGHT "\0"
+   VALUE "InternalName", "Yuntun\0"
+   VALUE "OriginalFilename", "云吞.exe\0"
+   VALUE "ProductName", "云吞\0"
+   VALUE "ProductVersion", YUNTUN_VERSION_TEXT "\0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x0804, 1200
+ END
+END

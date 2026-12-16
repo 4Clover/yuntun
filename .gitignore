@@ -1,0 +1,8 @@
+.build/
+*.exe
+*.obj
+*.res
+*.pdb
+*.zip
+*.ini
+*.idle.png
